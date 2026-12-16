@@ -251,8 +251,9 @@ yourself with your own DNS tools. Check that your plans meet
 A customer may also connect your VPS as a
 [managed server](#a-server-managed-by-quantumbyte). QuantumByte then logs in
 over SSH as the user `quantumbyte`, which controls the whole server through
-Docker. QuantumByte never asks for the root password, so the customer may
-reset it as your policy requires.
+Docker. That user has no password: QuantumByte logs in with its SSH key
+only. QuantumByte never asks for the root password, so a change of that
+password, by you or the customer, does not affect it.
 
 ## A reply for your support team
 
