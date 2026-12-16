@@ -174,6 +174,6 @@ If QuantumByte ends the partnership, apps already running on customers'
 servers keep running with their data and backups. Customers can no longer
 publish or download a new release until the partnership resumes. QuantumByte
 holds, suspends and deletes nothing on a customer's server, whatever
-happens to a service in WHMCS. On a managed server it changes things only
-for the customer's own actions: a Publish, deleting or moving an app,
+happens to a service in WHMCS. On a managed server it changes something only
+when the customer does one of these: a Publish, deleting or moving an app,
 removing the server or erasing an app's data.
