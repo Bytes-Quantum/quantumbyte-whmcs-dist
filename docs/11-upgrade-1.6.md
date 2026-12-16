@@ -3,8 +3,11 @@
 Version 1.6 follows a change at QuantumByte. A customer's app is published
 as a Docker image. The customer gets one `docker-compose.yml` in QuantumByte
 and runs it themselves on any server ([Publishing](02-publishing.md)).
-QuantumByte keeps no list of servers, checks no domain and sees nothing of
-the server.
+For such a self-managed app, QuantumByte keeps no list of servers, checks no
+domain and sees nothing of the server. Since 16 December 2026 a customer may
+instead let QuantumByte manage their server
+([A server managed by QuantumByte](02-publishing.md#a-server-managed-by-quantumbyte)).
+Nothing changes in the module for that.
 
 So after WHMCS sends the customer to QuantumByte, nothing is left for you to
 manage except plans and credits. The module drops everything else.
