@@ -1,18 +1,29 @@
 # Publishing
 
-From 1.6, your customers run their own apps. QuantumByte builds the app and
-hands the customer one file to run it, `docker-compose.yml`. The customer
-starts it on any server they choose. QuantumByte keeps no list of servers,
-checks no domain and sees nothing of the server.
+From 1.6, your customers run their own apps, on servers of their own. They
+choose one of two ways for each app:
+
+- **Self-managed**, the default. QuantumByte builds the app and hands the
+  customer one file to run it, `docker-compose.yml`. The customer starts it
+  on any server they choose. QuantumByte keeps no list of these servers,
+  checks no domain and sees nothing of the server.
+- **Managed by QuantumByte**, since 16 December 2026. The customer connects
+  their server once, and QuantumByte installs and updates the app there
+  over SSH. See [A server managed by QuantumByte](#a-server-managed-by-quantumbyte).
+
+QuantumByte Cloud is not offered to your customers.
 
 1. [What the customer does](#what-the-customer-does)
 2. [What the server needs](#what-the-server-needs)
 3. [The web server in front](#the-web-server-in-front)
 4. [Updating an app](#updating-an-app)
-5. [What you control](#what-you-control)
-6. [What nobody can do any more](#what-nobody-can-do-any-more)
-7. [If you sell VPS plans](#if-you-sell-vps-plans)
-8. [A reply for your support team](#a-reply-for-your-support-team)
+5. [A server managed by QuantumByte](#a-server-managed-by-quantumbyte)
+6. [What you control](#what-you-control)
+7. [What nobody can do any more](#what-nobody-can-do-any-more)
+8. [If you sell VPS plans](#if-you-sell-vps-plans)
+9. [A reply for your support team](#a-reply-for-your-support-team)
+
+The first four sections cover the self-managed file.
 
 ## What the customer does
 
@@ -126,6 +137,69 @@ the new file, the customer carries them over:
 - Settings they added to `local.env` themselves go under the app's
   `environment`.
 
+## A server managed by QuantumByte
+
+Here QuantumByte runs the app on the customer's server for them. The
+customer pastes one command on the server once. After that, every Publish
+installs the new version there by itself.
+
+**What the customer does**
+
+1. Opens **My servers** in AI Builder and presses **Add server**. Gives it a
+   name and agrees that QuantumByte gets full control of the server.
+2. Presses **Show the command** and pastes it into a terminal on the
+   server, as root or with sudo. The command works for 1 hour.
+3. Types the 6-digit code the command printed. The server shows **Ready**.
+4. In the app's **Deployment Settings**, under **Where this app goes live**,
+   chooses **My server, managed by QuantumByte** and the server, then
+   presses **Save**.
+5. Presses **Publish App**, then **Publish Now**. QuantumByte installs the
+   app and gives it a free address with HTTPS, `<name>.vps.quantumbyte.ai`.
+6. Opens `https://<the free address>/sign-in` and creates the first account.
+   **The first person to register owns the app.**
+
+An app moved from the self-managed file to a managed server starts with an
+empty database. Adding the customer's own domain to a managed server is not
+offered yet. A customer can connect up to 20 servers.
+
+**What the command does**
+
+It checks the server first and changes nothing until every check passes.
+Each problem it finds comes with steps to fix it. Then it installs Docker if
+it is missing, and creates a user named `quantumbyte` with no password and
+no sudo, in the `docker` group. Through Docker, that user controls the whole
+server. QuantumByte's SSH key may log in as that user. QuantumByte never asks
+for the root password.
+
+**What the server needs**
+
+- Linux on an x86-64 (Intel or AMD) processor with AVX.
+- At least 2 GB of memory and 10 GB of free disk.
+- A public IPv4 address.
+- An SSH server that accepts key logins, reachable by QuantumByte.
+- Outbound HTTPS (443) to QuantumByte and Docker Hub.
+- If Docker is already installed: version 28 or later with Compose 2.23.1 or
+  later, not installed as a snap, Podman or rootless.
+
+If ports 80 and 443 are free, QuantumByte serves the app with HTTPS itself.
+If nginx, Apache, cPanel or Caddy already uses them, the app runs behind that
+web server. QuantumByte then shows the customer what to paste into it.
+
+**Backups**
+
+Every night the server saves a copy of the app's data. The newest 7 copies
+stay on that same server, and QuantumByte keeps no copy elsewhere. The
+customer downloads one from **Deployment Settings**, through a link that
+works once, for 10 minutes.
+
+**Removing the server**
+
+The customer can remove a server in **My servers** at any time. QuantumByte
+stops the apps there, removes its web proxy and deletes its key, so it can no
+longer log in. The apps' data and backups stay on the server. QuantumByte
+then shows two commands that remove its containers and its user from the
+server.
+
 ## What you control
 
 | You do | What happens |
@@ -135,17 +209,25 @@ the new file, the customer carries them over:
 | **Terminate** every AI Builder service of the customer | The account closes. The link in the customer's `docker-compose.yml` stops working, so no new image or content can be downloaded. |
 | **Create** the terminated service again, within 30 days | The account is restored and the customer can get a new `docker-compose.yml`. |
 
+This works the same for self-managed and managed apps. On a managed server,
+terminating every AI Builder service also ends QuantumByte's management:
+QuantumByte deletes its keys to the customer's servers, and the free
+addresses of the apps there stop working. The apps keep running. After a
+restore with **Create**, the customer connects the servers again.
+
 After the customer signs in to QuantumByte, plans and credits are all that
 is left for you to manage. Credits, plans and renewals work as before
 ([Operations](04-operations.md)).
 
 ## What nobody can do any more
 
-An app already running on the customer's server keeps running. Neither
-QuantumByte nor the module can stop it. Suspending or terminating changes
-only what the customer can publish and download from now on.
+An app already running on the customer's server keeps running, self-managed
+or managed. Neither QuantumByte nor the module stops it. Suspending or
+terminating changes only what the customer can publish and download from now
+on.
 
-QuantumByte and the module also cannot:
+The module cannot see which servers a customer has, or anything on them. For
+a self-managed app, QuantumByte also cannot:
 
 - see which servers a customer has, or whether an app runs on them;
 - see a server's address, health or last release;
@@ -154,8 +236,9 @@ QuantumByte and the module also cannot:
   to it.
 
 The customer's server, data, backups and certificates belong to the customer.
-QuantumByte makes no backups of a published app's data: the customer makes
-their own.
+For a self-managed app, QuantumByte makes no backups of its data: the
+customer makes their own. On a managed server, the nightly backups stay on
+that server ([A server managed by QuantumByte](#a-server-managed-by-quantumbyte)).
 
 ## If you sell VPS plans
 
@@ -164,6 +247,13 @@ it, but the module no longer registers it at QuantumByte or links it from
 the VPS's page. You still run the machine, and you set its domain record
 yourself with your own DNS tools. Check that your plans meet
 [What the server needs](#what-the-server-needs), especially AVX.
+
+A customer may also connect your VPS as a
+[managed server](#a-server-managed-by-quantumbyte). QuantumByte then logs in
+over SSH as the user `quantumbyte`, which controls the whole server through
+Docker. That user has no password: QuantumByte logs in with its SSH key
+only. QuantumByte never asks for the root password, so a change of that
+password, by you or the customer, does not affect it.
 
 ## A reply for your support team
 
@@ -204,6 +294,11 @@ Paste this when a customer asks how to run their app.
 > replace the old file and run `docker compose up -d`. Your data stays.
 >
 > We cannot see what runs on your server. Please make your own backups.
+>
+> If you would rather not run it yourself, choose **My server, managed by
+> QuantumByte** in your app's **Deployment Settings**. QuantumByte then
+> installs and updates the app on your server, and keeps nightly backups on
+> it.
 
 **Bahasa Indonesia**
 
@@ -243,3 +338,8 @@ Paste this when a customer asks how to run their app.
 >
 > Kami tidak bisa melihat apa yang berjalan di server Anda. Mohon buat
 > sendiri cadangan datanya.
+>
+> Jika Anda tidak ingin menjalankannya sendiri, pilih **Server saya,
+> dikelola QuantumByte** di **Pengaturan Publikasi** aplikasi Anda.
+> QuantumByte lalu memasang dan memperbarui aplikasi di server Anda, dan
+> menyimpan cadangan data setiap malam di server itu.

@@ -3,7 +3,8 @@
 For the WHMCS admin at a hosting company. Your customers buy an AI app
 builder in your store, pay you, sign in from your client area, and publish
 their apps. They run each app on a server of their own, with one file
-QuantumByte gives them. QuantumByte never invoices your customers.
+QuantumByte gives them, or let QuantumByte manage that server for them.
+QuantumByte never invoices your customers.
 
 The module (`modules/servers/quantumbyte/`) is a provisioning module. When a
 customer's invoice is paid, WHMCS creates a QuantumByte account loaded with
@@ -19,7 +20,8 @@ module writes and shows no DNS ([Upgrading to 1.6](11-upgrade-1.6.md)).
 1. [Install](01-install.md): what you need, installing the module, adding
    the server, creating the product, testing an order.
 2. [Publishing](02-publishing.md): how customers run their apps on their
-   own servers, what you control and what nobody can do.
+   own servers, self-managed or managed by QuantumByte, what you control
+   and what nobody can do.
 3. [Your partner portal](03-partner-portal.md): your team's page at
    QuantumByte.
 4. [Operations](04-operations.md): suspend, terminate, upgrade, updating

@@ -24,13 +24,14 @@ Run these from the AI Builder service's **Module Commands** as usual.
 ### Suspend and terminate
 
 Every plan is treated the same, whatever its retired **Publish to** setting
-holds. Servers are not part of it: QuantumByte keeps no list of the
-customer's servers, and the module no longer registers VPSes you sell.
+holds. Servers are not part of it: the module no longer registers VPSes you
+sell, and QuantumByte keeps no list of servers for self-managed apps.
 
 **A suspended plan.** Publishing from that plan is refused with
 "Publishing is paused. Ask `<you>` about your plan." This holds even while
 another plan of the customer is active. The app on the customer's server
-keeps running: neither QuantumByte nor the module can stop it.
+keeps running, self-managed or managed: neither QuantumByte nor the module
+stops it.
 
 **Suspended, no plan active.** The customer keeps signing in and building.
 WHMCS hides its own sign-in on a suspended service, so their service page
@@ -44,9 +45,13 @@ each suspended plan only stops publishing, as above.
 sign-in refused. From that moment the link in the customer's
 `docker-compose.yml` stops working: no new image or content downloads, so no
 new release can be installed. The app already running on their server keeps
-running, with its data and backups. 30 days later QuantumByte deletes its
-own data for the account. If you restore the service with **Create**,
-publishing and downloads work again.
+running, with its data and backups. On a
+[managed server](02-publishing.md#a-server-managed-by-quantumbyte),
+QuantumByte deletes its keys to the server and stops managing it, and the
+app's free address stops working. 30 days later QuantumByte deletes its own
+data for the account. If you restore the service with **Create**,
+publishing and downloads work again, and the customer connects their
+managed servers again.
 
 ### Updating the module
 
@@ -93,10 +98,13 @@ the shared storage if the nodes share the WHMCS folder.
 - Customers have no QuantumByte password, and Google sign-in refuses them.
   They sign in from your client area, or at QuantumByte with a link emailed
   to their address.
-- Apps run on servers the customer chooses. QuantumByte keeps no list of
-  them and checks nothing there, so it cannot see whether an app runs. The
-  customer makes their own backups. For what a server needs, including AVX,
-  see [Publishing](02-publishing.md#what-the-server-needs).
+- Apps run on servers the customer chooses. For a self-managed app,
+  QuantumByte keeps no list of them and checks nothing there, so it cannot
+  see whether an app runs, and the customer makes their own backups. For
+  what a server needs, including AVX, see
+  [Publishing](02-publishing.md#what-the-server-needs).
+- A customer can connect up to 20
+  [managed servers](02-publishing.md#a-server-managed-by-quantumbyte).
 - A customer with less than 1 credit left can't start AI work (chat,
   retries, build approvals, blueprint edits) until credits are added.
   Publishing uses no credits.
@@ -166,4 +174,6 @@ If QuantumByte ends the partnership, apps already running on customers'
 servers keep running with their data and backups. Customers can no longer
 publish or download a new release until the partnership resumes. QuantumByte
 holds, suspends and deletes nothing on a customer's server, whatever
-happens to a service in WHMCS.
+happens to a service in WHMCS. On a managed server it changes something only
+when the customer does one of these: a Publish, deleting or moving an app,
+removing the server or erasing an app's data.

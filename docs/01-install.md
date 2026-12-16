@@ -161,8 +161,8 @@ Then go through [Before you start](#before-you-start) yourself.
      keeps its place so the ones after it do not move.
    - **Product kind**: **AI Builder plan**. For extra credits, see
      [Sell extra credits](#sell-extra-credits-credit-packs).
-   - **Own servers allowed (retired)**: leave as it is. QuantumByte keeps
-     no list of servers, so it counts nothing and the module sends nothing.
+   - **Own servers allowed (retired)**: leave as it is. The module sends
+     nothing from it, and QuantumByte reads no server limit from it.
    - Choose **Automatically setup the product as soon as the first payment
      is received**.
 3. **Save Changes**. Set **Pricing** as for any product.
@@ -174,7 +174,8 @@ Then go through [Before you start](#before-you-start) yourself.
 **Things to note**
 
 - Your customer publishes their app in QuantumByte, gets one
-  `docker-compose.yml` and runs it on a server they choose. See
+  `docker-compose.yml` and runs it on a server they choose. Or they let
+  QuantumByte manage their server and install the app there. See
   [Publishing](02-publishing.md).
 - If you already sell hosting, put your hosting plan and the AI Builder
   product in a WHMCS **Product Bundle** (Configuration → System Settings →
