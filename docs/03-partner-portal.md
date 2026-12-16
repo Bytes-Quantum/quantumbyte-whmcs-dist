@@ -5,8 +5,12 @@ add the rest of the team under **Security** → **People who can sign in**:
 each gets a one-use link that works for 7 days. Everyone signs in with a link
 emailed to them, or with Google. The portal has:
 
-- **Balance** (or **Owed to QuantumByte**), **Available for new orders**,
-  **Price per credit** and **Terms**.
+- **Available for new orders**, **Price per credit** and **Terms**. Postpaid
+  partners also see **Balance**, or **Owed to QuantumByte** when they owe.
+  Prepaid partners see the balance line only when they owe, or when its
+  amount differs from **Available for new orders**. Once your price per
+  credit is set, amounts show in QB Credits at that price, with the money
+  amount beneath.
 - **Top up** (prepaid) or **Pay what you owe** (postpaid): enter an amount,
   press **Pay online** and pay on the payment page. Back on the portal you
   see "Payment received: … added to your balance." A bank transfer shows

@@ -12,7 +12,7 @@ Run these from the AI Builder service's **Module Commands** as usual.
 | WHMCS action | What happens |
 | --- | --- |
 | **Suspend** | The plan stops publishing. What else stops depends on the customer's plans: see [Suspend and terminate](#suspend-and-terminate). Data is kept. |
-| **Unsuspend** | Publishing and sign-in come back as they were. |
+| **Unsuspend** | Publishing comes back as it was. |
 | **Terminate** | Once *every* AI Builder service of the customer is terminated, the account is closed and its data deleted 30 days later. An app already running on the customer's server is never stopped or deleted: see [Suspend and terminate](#suspend-and-terminate). |
 | **Create** on a terminated service | Within those 30 days: restores the account as it was. No credits granted or charged again. After that, order a new service. |
 | **Renewal paid** | The product's Credits load again. A renewal that failed (e.g. your balance ran out) is caught up by the next successful one, or by retrying it in the Module Queue. |
@@ -30,7 +30,7 @@ customer's servers, and the module no longer registers VPSes you sell.
 **A suspended plan.** Publishing from that plan is refused with
 "Publishing is paused. Ask `<you>` about your plan." This holds even while
 another plan of the customer is active. The app on the customer's server
-keeps running: neither QuantumByte nor you can stop it.
+keeps running: neither QuantumByte nor the module can stop it.
 
 **Suspended, no plan active.** The customer keeps signing in and building.
 WHMCS hides its own sign-in on a suspended service, so their service page
@@ -41,12 +41,12 @@ credits run out.
 each suspended plan only stops publishing, as above.
 
 **Terminated.** Once every plan is terminated, the account is closed and
-sign-in refused. From that moment the customer's download key stops
-working: no new image or content downloads, so no new release can be
-installed. The app already running on their server keeps running, with its
-data and backups. 30 days later QuantumByte deletes its own data for the
-account. If you restore the service with **Create**, publishing and
-downloads work again.
+sign-in refused. From that moment the link in the customer's
+`docker-compose.yml` stops working: no new image or content downloads, so no
+new release can be installed. The app already running on their server keeps
+running, with its data and backups. 30 days later QuantumByte deletes its
+own data for the account. If you restore the service with **Create**,
+publishing and downloads work again.
 
 ### Updating the module
 
@@ -94,8 +94,9 @@ the shared storage if the nodes share the WHMCS folder.
   They sign in from your client area, or at QuantumByte with a link emailed
   to their address.
 - Apps run on servers the customer chooses. QuantumByte keeps no list of
-  them and checks nothing there, so it cannot see whether an app runs, and
-  backups stay on the customer's server.
+  them and checks nothing there, so it cannot see whether an app runs. The
+  customer makes their own backups. For what a server needs, including AVX,
+  see [Publishing](02-publishing.md#what-the-server-needs).
 - A customer with less than 1 credit left can't start AI work (chat,
   retries, build approvals, blueprint edits) until credits are added.
   Publishing uses no credits.
@@ -156,9 +157,10 @@ in place."
 
 ## What runs without QuantumByte
 
-A published app needs QuantumByte only to be published again. It serves,
-signs its users in and stores data and uploads on the customer's own
-server. If QuantumByte is unreachable, the apps keep running.
+A published app needs QuantumByte only to be installed, updated or published
+again. It serves and signs its users in on the customer's own server, and
+stores data and uploads in the customer's MongoDB. If QuantumByte is
+unreachable, the apps keep running.
 
 If QuantumByte ends the partnership, apps already running on customers'
 servers keep running with their data and backups. Customers can no longer

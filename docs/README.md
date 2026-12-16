@@ -2,7 +2,7 @@
 
 For the WHMCS admin at a hosting company. Your customers buy an AI app
 builder in your store, pay you, sign in from your client area, and publish
-their apps. They run each app on a server of their own, with files
+their apps. They run each app on a server of their own, with one file
 QuantumByte gives them. QuantumByte never invoices your customers.
 
 The module (`modules/servers/quantumbyte/`) is a provisioning module. When a

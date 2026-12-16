@@ -1,9 +1,8 @@
 # Upgrading to 1.6: you resell plans and credits
 
 Version 1.6 follows a change at QuantumByte. A customer's app is published
-as a Docker image. In QuantumByte the customer downloads its Docker Compose
-files and runs them on any server themselves
-([Publishing](02-publishing.md)).
+as a Docker image. The customer gets one `docker-compose.yml` in QuantumByte
+and runs it themselves on any server ([Publishing](02-publishing.md)).
 QuantumByte keeps no list of servers, checks no domain and sees nothing of
 the server.
 
@@ -36,11 +35,11 @@ manage except plans and credits. The module drops everything else.
 - **Suspend** an AI Builder service: publishing is paused, so no new
   releases.
 - **Terminate** every AI Builder service of a customer: the account closes
-  and the customer's download key stops working, so no new image or content
-  downloads.
+  and the link in the customer's `docker-compose.yml` stops working, so no
+  new image or content downloads.
 
 **QuantumByte can no longer stop an app already running on a customer's
-server, and neither can you.** The server and the app belong to the
+server, and neither can the module.** The server and the app belong to the
 customer. Details: [Publishing](02-publishing.md).
 
 ## Before you upgrade
@@ -110,9 +109,9 @@ empty and registers nothing that lasts, so it has no effect.
 **"Why can't I connect a domain in your client area any more?"**
 
 > Your app runs on your own server, so you set up its domain and DNS
-> yourself, with your domain provider. We don't see your server or write
-> any records for it.
+> yourself, with your domain provider. We don't see what runs on your
+> server, and we don't write any records for it.
 
 > Aplikasi Anda berjalan di server Anda sendiri, jadi Anda mengatur domain
-> dan DNS-nya sendiri melalui penyedia domain Anda. Kami tidak melihat
-> server Anda dan tidak menulis record apa pun untuknya.
+> dan DNS-nya sendiri melalui penyedia domain Anda. Kami tidak melihat apa
+> yang berjalan di server Anda dan tidak menulis record apa pun untuknya.

@@ -173,8 +173,8 @@ Then go through [Before you start](#before-you-start) yourself.
 
 **Things to note**
 
-- Your customer publishes their app in QuantumByte, downloads its Docker
-  Compose files and runs them on a server they choose. See
+- Your customer publishes their app in QuantumByte, gets one
+  `docker-compose.yml` and runs it on a server they choose. See
   [Publishing](02-publishing.md).
 - If you already sell hosting, put your hosting plan and the AI Builder
   product in a WHMCS **Product Bundle** (Configuration → System Settings →
@@ -229,12 +229,15 @@ portal's ledger names the pack.
    Successful" on the service, status **Active**.
 3. Client area → the service page → **Open AI Builder**. The customer lands
    in the AI Builder, signed in, with the package's credits.
-4. Build a small app, press **Publish**. When the build is done, open
-   **App Config** and download the files as a new install.
+4. Build a small app, press **Publish App**, then **Publish Now**. When the
+   build is done, press **Show docker-compose.yml** and choose **Include
+   MongoDB**.
 5. Partner portal → **Customer apps**: the app is listed.
-6. On any test server with Docker, follow **How to install and update** in
-   App Config. Then `curl http://127.0.0.1:3000` on the server: the app
-   answers.
+6. On a test server that meets
+   [What the server needs](02-publishing.md#what-the-server-needs), save the
+   file as `docker-compose.yml` in an empty folder. Within 30 minutes, run
+   `chmod 600 docker-compose.yml` and `docker compose up -d` there. Then run
+   `curl http://127.0.0.1:3000` on the server: the app answers.
 
 **Things to note**
 
