@@ -152,7 +152,8 @@ installs the new version there by itself.
 3. Types the 6-digit code the command printed. The server shows **Ready**.
 4. In the app's **Deployment Settings**, under **Where this app goes live**,
    chooses **My server, managed by QuantumByte** and the server, then
-   presses **Save**.
+   presses **Save**. Until the app is live, the same choice is also in the
+   **Publish App** dialog.
 5. Presses **Publish App**, then **Publish Now**. QuantumByte installs the
    app and gives it a free address with HTTPS, `<name>.vps.quantumbyte.ai`.
 6. Opens `https://<the free address>/sign-in` and creates the first account.
@@ -296,7 +297,8 @@ Paste this when a customer asks how to run their app.
 > We cannot see what runs on your server. Please make your own backups.
 >
 > If you would rather not run it yourself, choose **My server, managed by
-> QuantumByte** in your app's **Deployment Settings**. QuantumByte then
+> QuantumByte** in your app's **Deployment Settings**, or in the **Publish
+> App** dialog before your app is live. QuantumByte then
 > installs and updates the app on your server, and keeps nightly backups on
 > it.
 
@@ -340,6 +342,7 @@ Paste this when a customer asks how to run their app.
 > sendiri cadangan datanya.
 >
 > Jika Anda tidak ingin menjalankannya sendiri, pilih **Server saya,
-> dikelola QuantumByte** di **Pengaturan Publikasi** aplikasi Anda.
+> dikelola QuantumByte** di **Pengaturan Publikasi** aplikasi Anda, atau di
+> jendela **Publish App** selama aplikasinya belum live.
 > QuantumByte lalu memasang dan memperbarui aplikasi di server Anda, dan
 > menyimpan cadangan data setiap malam di server itu.
